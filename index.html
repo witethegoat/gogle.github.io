@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in - Google</title>
+  <style>
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #fff;
+      color: #202124;
+    }
+
+    .container {
+      max-width: 360px;
+      width: 100%;
+      padding: 40px 32px;
+      box-sizing: border-box;
+      text-align: left;
+    }
+
+    .google-logo img {
+      width: 90px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #5f6368;
+      margin-bottom: 30px;
+    }
+
+    .input-group {
+      margin-bottom: 10px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 12px;
+      font-size: 16px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: #1a73e8;
+    }
+
+    .link {
+      color: #1a73e8;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+
+    .guest-text {
+      font-size: 13px;
+      color: #5f6368;
+      margin-top: 30px;
+      line-height: 1.4;
+    }
+
+    .bottom-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    .next-btn {
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      font-size: 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .next-btn:hover {
+      background-color: #185abc;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    footer select {
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      color: #5f6368;
+      cursor: pointer;
+    }
+
+    /* Transition simple entre les pages */
+    .page {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- PAGE EMAIL -->
+    <div class="page active" id="page-email">
+      <div class="google-logo">
+        <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google logo">
+      </div>
+
+      <h1>Sign in</h1>
+      <p class="subtitle">Use your Google Account</p>
+
+      <div class="input-group">
+        <input type="text" id="email" placeholder="Email or phone" required />
+      </div>
+
+      <a href="#" class="link">Forgot email?</a>
+
+      <p class="guest-text">
+        Not your computer? Use Guest mode to sign in privately.
+        <a href="#" class="link">Learn more about using Guest mode</a>
+      </p>
+
+      <div class="bottom-actions">
+        <a href="#" class="link create">Create account</a>
+        <button class="next-btn" id="goPassword">Next</button>
+      </div>
+    </div>
+
+    <!-- PAGE PASSWORD -->
+    <div class="page" id="page-password">
+      <div class="google-logo">
+        <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google logo">
+      </div>
+
+      <h1>Welcome</h1>
+      <p class="subtitle" id="userEmail"></p>
+
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Enter your password" required />
+      </div>
+
+      <a href="#" class="link">Forgot password?</a>
+
+      <div class="bottom-actions">
+        <button class="next-btn" id="goBack">Back</button>
+        <button class="next-btn" id="signIn">Next</button>
+      </div>
+    </div>
+
+    <footer>
+      <select name="language" id="language">
+        <option value="en">English (United States)</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+      </select>
+    </footer>
+  </div>
+
+  <script>
+    const emailPage = document.getElementById('page-email');
+    const passwordPage = document.getElementById('page-password');
+    const goPassword = document.getElementById('goPassword');
+    const goBack = document.getElementById('goBack');
+    const signIn = document.getElementById('signIn');
+    const emailInput = document.getElementById('email');
+    const userEmail = document.getElementById('userEmail');
+    const passwordInput = document.getElementById('password');
+
+    goPassword.addEventListener('click', () => {
+      const email = emailInput.value.trim();
+      if (email === "") {
+        alert("Please enter your email or phone.");
+        return;
+      }
+      userEmail.textContent = email;
+      emailPage.classList.remove('active');
+      passwordPage.classList.add('active');
+    });
+
+    goBack.addEventListener('click', () => {
+      passwordPage.classList.remove('active');
+      emailPage.classList.add('active');
+    });
+
+    signIn.addEventListener('click', () => {
+      const password = passwordInput.value.trim();
+      if (password === "") {
+        alert("Please enter your password.");
+        return;
+      }
+      alert("Signed in successfully! (Simulation)");
+    });
+  </script>
+</body>
+</html>
