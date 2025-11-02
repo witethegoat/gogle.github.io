@@ -3,115 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign in - Google</title>
+  <title>Sign in - Google Accounts</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
   <style>
-    body {
+    * {
+      box-sizing: border-box;
       font-family: 'Roboto', Arial, sans-serif;
+    }
+
+    body {
+      background-color: #fff;
       margin: 0;
-      padding: 0;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      background: #fff;
       color: #202124;
     }
 
-    .container {
-      max-width: 360px;
+    .signin-container {
       width: 100%;
-      padding: 40px 32px;
-      box-sizing: border-box;
-      text-align: left;
+      max-width: 450px;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 48px 40px 36px;
+      text-align: center;
     }
 
-    .google-logo img {
-      width: 90px;
-      margin-bottom: 20px;
+    .google-logo {
+      width: 75px;
+      margin-bottom: 16px;
     }
 
     h1 {
-      font-weight: 500;
-      margin-bottom: 8px;
+      font-size: 24px;
+      font-weight: 400;
+      margin: 0 0 8px;
     }
 
-    .subtitle {
-      font-size: 14px;
-      color: #5f6368;
-      margin-bottom: 30px;
+    p.subtitle {
+      font-size: 16px;
+      margin-bottom: 24px;
     }
 
     .input-group {
-      margin-bottom: 10px;
+      text-align: left;
+      margin-bottom: 6px;
     }
 
     .input-group input {
       width: 100%;
-      padding: 14px 12px;
       font-size: 16px;
+      padding: 13px 15px;
       border: 1px solid #dadce0;
       border-radius: 4px;
       outline: none;
-      transition: border-color 0.2s;
     }
 
     .input-group input:focus {
-      border-color: #1a73e8;
+      border: 2px solid #1a73e8;
+      padding: 12px 14px; /* Adjust padding when border thickens */
     }
 
-    .link {
+    a.link {
       color: #1a73e8;
-      text-decoration: none;
       font-size: 14px;
+      text-decoration: none;
     }
 
-    .link:hover {
+    a.link:hover {
       text-decoration: underline;
     }
 
     .guest-text {
-      font-size: 13px;
+      text-align: left;
+      font-size: 14px;
       color: #5f6368;
-      margin-top: 30px;
-      line-height: 1.4;
+      margin: 30px 0;
+      line-height: 1.5;
     }
 
-    .bottom-actions {
+    .actions {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 40px;
+      margin-top: 32px;
     }
 
-    .next-btn {
+    button.next-btn {
       background-color: #1a73e8;
-      color: white;
+      color: #fff;
       border: none;
-      padding: 10px 24px;
+      border-radius: 4px;
       font-size: 14px;
-      border-radius: 20px;
+      font-weight: 500;
+      padding: 10px 24px;
       cursor: pointer;
       transition: background-color 0.2s;
     }
 
-    .next-btn:hover {
+    button.next-btn:hover {
       background-color: #185abc;
     }
 
     footer {
       text-align: center;
-      margin-top: 60px;
+      margin-top: 24px;
+      font-size: 12px;
+      color: #5f6368;
     }
 
     footer select {
       border: none;
       background: transparent;
-      font-size: 13px;
-      color: #5f6368;
+      font-size: 12px;
       cursor: pointer;
+      color: #5f6368;
     }
 
-    /* Transition simple entre les pages */
+    /* Transition pages */
     .page {
       display: none;
       animation: fadeIn 0.3s ease;
@@ -125,100 +138,112 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* Alignement du texte de bienvenue */
+    #userEmail {
+      font-size: 14px;
+      color: #5f6368;
+      margin-bottom: 24px;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .signin-container {
+        border: none;
+        box-shadow: none;
+        padding: 32px 24px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="signin-container">
 
-    <!-- PAGE EMAIL -->
+    <!-- PAGE 1 : Email -->
     <div class="page active" id="page-email">
-      <div class="google-logo">
-        <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google logo">
-      </div>
-
+      <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google logo" class="google-logo">
       <h1>Sign in</h1>
       <p class="subtitle">Use your Google Account</p>
 
       <div class="input-group">
-        <input type="text" id="email" placeholder="Email or phone" required />
+        <input type="text" id="email" placeholder="Email or phone" required>
+      </div>
+      <div style="text-align:left;">
+        <a href="#" class="link">Forgot email?</a>
       </div>
 
-      <a href="#" class="link">Forgot email?</a>
-
       <p class="guest-text">
-        Not your computer? Use Guest mode to sign in privately.
+        Not your computer? Use Guest mode to sign in privately. <br>
         <a href="#" class="link">Learn more about using Guest mode</a>
       </p>
 
-      <div class="bottom-actions">
-        <a href="#" class="link create">Create account</a>
-        <button class="next-btn" id="goPassword">Next</button>
+      <div class="actions">
+        <a href="#" class="link">Create account</a>
+        <button class="next-btn" id="toPassword">Next</button>
       </div>
     </div>
 
-    <!-- PAGE PASSWORD -->
+    <!-- PAGE 2 : Password -->
     <div class="page" id="page-password">
-      <div class="google-logo">
-        <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google logo">
-      </div>
-
+      <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google logo" class="google-logo">
       <h1>Welcome</h1>
-      <p class="subtitle" id="userEmail"></p>
+      <p id="userEmail"></p>
 
       <div class="input-group">
-        <input type="password" id="password" placeholder="Enter your password" required />
+        <input type="password" id="password" placeholder="Enter your password" required>
+      </div>
+      <div style="text-align:left;">
+        <a href="#" class="link">Forgot password?</a>
       </div>
 
-      <a href="#" class="link">Forgot password?</a>
-
-      <div class="bottom-actions">
+      <div class="actions">
         <button class="next-btn" id="goBack">Back</button>
         <button class="next-btn" id="signIn">Next</button>
       </div>
     </div>
 
     <footer>
-      <select name="language" id="language">
-        <option value="en">English (United States)</option>
-        <option value="fr">Français</option>
-        <option value="es">Español</option>
+      <select>
+        <option>English (United States)</option>
+        <option>Français</option>
+        <option>Español</option>
       </select>
     </footer>
   </div>
 
   <script>
-    const emailPage = document.getElementById('page-email');
-    const passwordPage = document.getElementById('page-password');
-    const goPassword = document.getElementById('goPassword');
-    const goBack = document.getElementById('goBack');
-    const signIn = document.getElementById('signIn');
-    const emailInput = document.getElementById('email');
-    const userEmail = document.getElementById('userEmail');
-    const passwordInput = document.getElementById('password');
+    const emailPage = document.getElementById("page-email");
+    const passwordPage = document.getElementById("page-password");
+    const toPassword = document.getElementById("toPassword");
+    const goBack = document.getElementById("goBack");
+    const signIn = document.getElementById("signIn");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const userEmail = document.getElementById("userEmail");
 
-    goPassword.addEventListener('click', () => {
+    toPassword.addEventListener("click", () => {
       const email = emailInput.value.trim();
       if (email === "") {
         alert("Please enter your email or phone.");
         return;
       }
       userEmail.textContent = email;
-      emailPage.classList.remove('active');
-      passwordPage.classList.add('active');
+      emailPage.classList.remove("active");
+      passwordPage.classList.add("active");
     });
 
-    goBack.addEventListener('click', () => {
-      passwordPage.classList.remove('active');
-      emailPage.classList.add('active');
+    goBack.addEventListener("click", () => {
+      passwordPage.classList.remove("active");
+      emailPage.classList.add("active");
     });
 
-    signIn.addEventListener('click', () => {
+    signIn.addEventListener("click", () => {
       const password = passwordInput.value.trim();
       if (password === "") {
         alert("Please enter your password.");
         return;
       }
-      alert("Signed in successfully! (Simulation)");
+      alert("✅ Sign in simulation complete!");
     });
   </script>
 </body>
